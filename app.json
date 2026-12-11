@@ -1,0 +1,36 @@
+{
+  "expo": {
+    "name": "Learn Chinese",
+    "slug": "learn-chinese-v1",
+    "scheme": "learnchinese",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-font",
+      [
+        "expo-av",
+        {
+          "microphonePermission": "Allow Learn Chinese to record your speaking practice on this device."
+        }
+      ]
+    ],
+    "android": {
+      "package": "com.learnchinese.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#FFF8EC"
+      }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "REPLACE_WITH_EAS_PROJECT_ID"
+      }
+    },
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
