@@ -4,7 +4,7 @@ An Expo / React Native Android learning-app foundation for an English-speaking M
 
 ## Important scope
 
-The course map is an authored instructional plan, not a verbatim reproduction and not an exam guarantee. Four Level 0 lessons and draft flows for all 45 HSK map units are now available; each is a starting point with a focal word or phrase and a model example, not the complete 5–8-word reviewed lesson envisioned in the handoff. The first 15 units include distinct activities for all key dimensions, but licensed listening audio and automatic speech scoring are unavailable, and handwriting support is currently a one-character prototype. All content is marked draft and needs Mandarin educator review. The module hub includes working starter activities and clearly identifies capabilities that need more content. This is a continuing product build, **not yet a complete exhaustive course**. Complete HSK 1–3 vocabulary/character inventories, full-length exam modules, licensed recordings, complete stroke-order coverage, and a successful APK artifact are still needed. Cloud features require your own Supabase project. Do not publish API secrets in GitHub or the Android app.
+The course map is an authored instructional plan, not a verbatim reproduction and not an exam guarantee. Four Level 0 lessons and draft flows for all 45 HSK map units are now available; each is a starting point with a focal word or phrase and a model example, not the complete 5–8-word reviewed lesson envisioned in the handoff. The first 15 units include distinct activities for all key dimensions, but licensed listening audio and automatic speech scoring are unavailable, and handwriting support is currently a one-character prototype. All content is marked draft and needs Mandarin educator review. The module hub includes working starter activities and clearly identifies capabilities that need more content. This is a continuing product build, **not yet a complete exhaustive course**. Complete HSK 1–3 vocabulary/character inventories, full-length exam modules, licensed recordings, and complete stroke-order coverage are still needed. Cloud features require your own Supabase project. Do not publish API secrets in GitHub or the Android app.
 
 Official reference: [Chinese Testing International HSK page and syllabus](https://www.chinesetest.cn/hsk). The syllabus describes a three-stage, nine-level framework and covers tasks, topics, vocabulary, grammar, and characters.
 
@@ -41,14 +41,14 @@ Replace `YOUR_GITHUB_NAME` with your GitHub username. Git must be installed for 
 
 ## Build and download an APK with GitHub Actions
 
-The repository includes `.github/workflows/build-android-apk.yml`. GitHub Actions installs the build tools, regenerates the native Android project, builds a debug-signed APK, and uploads it as an artifact. No Expo account, signing key, Supabase setup, or GitHub secret is required for this installable test APK.
+The repository includes `.github/workflows/build-android-apk.yml`. GitHub Actions installs the build tools, regenerates the native Android project, builds a standalone release-variant APK with the JavaScript bundle embedded, and uploads it as an artifact. The APK is signed with the generated debug key for direct sideloading; it does not require Google Play or an Expo account. No Supabase setup or GitHub secret is required.
 
 1. On GitHub, create a repository and upload the project source. Include `package.json`, `package-lock.json`, `app.json`, `eas.json`, `app/`, `src/`, `supabase/`, and `.github/workflows/build-android-apk.yml`. Do not upload `.env`, `node_modules/`, `dist/`, or generated `android/build/` files.
 2. Commit the upload to the repository's `main` branch. The workflow starts automatically. Alternatively, open the repository's **Actions** tab, select **Build Android APK**, choose **Run workflow**, and run it on `main`.
 3. Open the completed **Build Android APK** run and download the `mandarin-master-android-apk` artifact from **Artifacts**.
-4. Extract the downloaded ZIP and transfer `app-debug.apk` to the Android phone. Open it to install; Android may ask you to allow installs from that file manager or browser.
+4. Extract the downloaded ZIP and transfer `app-release.apk` to the Android phone. Open it to install; Android may ask you to allow installs from that file manager or browser.
 
-This debug-signed APK is for direct testing and installation, not Google Play release. GitHub keeps each artifact for 14 days; run the workflow again for a fresh APK.
+This standalone APK is debug-signed for direct testing and sideloading, not Google Play distribution. GitHub keeps each artifact for 14 days; run the workflow again for a fresh APK.
 
 ## Continue in Gemini
 
